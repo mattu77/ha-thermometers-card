@@ -10,8 +10,8 @@ the tube, and has a detail tile below.
 *(Screenshot with made-up demo values.)*
 
 This repository is a small Home Assistant integration whose only job is to
-serve the card and load it in the frontend, so no dashboard resource has to be
-added by hand. It works with any temperature sensor.
+serve the card and register it as a dashboard resource itself, so nothing has
+to be added by hand. It works with any temperature sensor.
 
 ## Install
 
