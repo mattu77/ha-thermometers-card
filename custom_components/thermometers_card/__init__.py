@@ -18,7 +18,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
-from .card_loader import async_register_card
+from .card_loader import async_register_card, async_remove_card
 from .const import CARD_FILE, CARD_URL, DOMAIN
 
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
@@ -51,3 +51,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Nothing to tear down; the card stays loaded until Home Assistant restarts."""
     return True
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Drop the card's dashboard resource when the last entry is deleted."""
+    others = [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]
+    if not others:
+        await async_remove_card(hass, CARD_URL)

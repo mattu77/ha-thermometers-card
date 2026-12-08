@@ -9,6 +9,9 @@
     "frontend",
     "http"
   ],
+  "after_dependencies": [
+    "lovelace"
+  ],
   "documentation": "https://github.com/mattu77/ha-thermometers-card",
   "integration_type": "service",
   "iot_class": "calculated",
